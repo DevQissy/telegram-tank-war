@@ -1,0 +1,52 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "telegram-tank-war",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-03",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/ws/*", "/telegram/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tank-war-db",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "TANK_ROOM",
+        "class_name": "TankRoom"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["TankRoom"]
+    }
+  ],
+  "vars": {
+    "BOT_NAME": "Tank War",
+    "BOT_USERNAME": "your_bot_username",
+    "MINIAPP_SHORT_NAME": "",
+    "ALLOW_DEV_AUTH": "false"
+  }
+}
